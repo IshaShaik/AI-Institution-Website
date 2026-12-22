@@ -255,7 +255,7 @@ footer small{grid-column:1/-1;opacity:.6}
 
 <!-- INTRO: drone flies in on white -->
 <div id="intro" aria-hidden="true">
-  <div class="intro-drone"><video id="introVid" src="videos/ai-drone.mp4" muted playsinline preload="auto"></video></div>
+  <div class="intro-drone"><video id="introVid" src="videos/introduction for academy.mp4"  playsinline preload="auto"></video></div>
   <h1 class="intro-title">AI &amp; Robotics Academy</h1>
   <p class="intro-line">Where Intelligence Meets Innovation</p>
   <button id="skip" type="button">Skip intro</button>
@@ -538,13 +538,37 @@ $('#skip').addEventListener('click',finish);
 if(!window.gsap||reduce||sessionStorage.getItem('introSeen')){intro.remove();done=true;heroIn(.1);}
 else{
   document.body.style.overflow='hidden';
-  const v=$('#introVid');v.play().catch(()=>{});
+
+  const v=$('#introVid');
+  v.currentTime=0;
+  v.play().catch(()=>{});
+
   gsap.timeline({onComplete:finish})
-   .to('.intro-drone',{opacity:1,scale:1,duration:1.8,ease:'power3.out'})
-   .to('.intro-drone',{y:'-=14',duration:1.1,yoyo:true,repeat:1,ease:'sine.inOut'},'-=.2')
-   .to('.intro-title',{opacity:1,y:-10,duration:.9},'-=2')
-   .to('.intro-line',{opacity:1,duration:.9},'-=.6')
-   .to({}, {duration:.6});
+   .to('.intro-drone',{
+      opacity:1,
+      scale:1,
+      duration:1.8,
+      ease:'power3.out'
+   })
+   .to('.intro-drone',{
+      y:'-=14',
+      duration:1.1,
+      yoyo:true,
+      repeat:1,
+      ease:'sine.inOut'
+   },'-=.2')
+   .to('.intro-title',{
+      opacity:1,
+      y:-10,
+      duration:.9
+   },'-=2')
+   .to('.intro-line',{
+      opacity:1,
+      duration:.9
+   },'-=.6')
+
+   // Minimum intro duration: 25 seconds
+   .to({}, {duration:25});
 }
 
 if(!window.gsap||!window.ScrollTrigger||reduce){
