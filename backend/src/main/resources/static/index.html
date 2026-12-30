@@ -56,11 +56,14 @@ em{font-style:normal}
 
 .i-logo {
   flex: none;
-  height: clamp(44px, 8vh, 70px);
-  width: auto;
+  width: clamp(85px, 11vw, 125px);
+  height: clamp(85px, 11vw, 125px);
+  object-fit: contain;
   background: #fff;
-  border-radius: 12px;
-  padding: 7px 14px;
+  border-radius: 50%;
+  padding: 10px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 30px rgba(182,154,104,.35);
 }
 
 .i-frame {
@@ -413,14 +416,13 @@ footer small{grid-column:1/-1;opacity:.6}
   >
 
   <div class="i-frame">
-    <video
-      id="introVid"
-      src="videos/introduction for academy.mp4"
-      playsinline
-      autoplay
-      muted
-      preload="auto">
-    </video>
+   <video
+  id="introVid"
+  src="videos/introduction for academy-1.mp4"
+  playsinline
+  autoplay
+  preload="auto">
+</video>
   </div>
 
   <h1>AI &amp; Robotics Academy</h1>
@@ -503,6 +505,7 @@ footer small{grid-column:1/-1;opacity:.6}
 <section class="scene dark" id="robotics">
   <div class="scene-grid">
     <div class="scene-text">
+      
       <h3>Precision in Every Movement</h3>
       <p>Explore intelligent automation, robotic control, and engineering concepts through practical innovation.</p>
     </div>
@@ -685,9 +688,14 @@ if(!window.gsap||reduce||sessionStorage.getItem('introSeen')){intro.remove();don
 else{
   document.body.style.overflow='hidden';
 
-  const v=$('#introVid');
-  v.currentTime=0;
-  v.play().catch(()=>{});
+ const v = $('#introVid');
+v.currentTime = 0;
+v.muted = false;
+v.volume = 1;
+
+v.play().catch(() => {
+  console.log("Please enable sound using the sound button.");
+});
 
   gsap.timeline({onComplete:finish})
    .to('.intro-drone',{
@@ -788,11 +796,12 @@ function drawNeural(still){
   let introClosed = false;
 
   // Play intro video
-  if (video) {
-    video.muted = true;
-    video.play().catch(() => {});
-  }
+video.muted = false;
+video.volume = 1;
+video.play().catch(() => {});
 
+
+   
   // Close intro
   function closeIntro() {
     if (introClosed) return;
