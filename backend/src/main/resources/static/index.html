@@ -23,14 +23,25 @@ h3{font-size:clamp(2rem,4.4vw,3.6rem)}
 em{font-style:normal}
 
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;background:var(--white);display:grid;place-items:center;text-align:center;overflow:hidden}
-.intro-drone{position:absolute;left:50%;top:44%;width:min(70vw,680px);aspect-ratio:16/9;border-radius:28px;overflow:hidden;
-box-shadow:0 40px 80px -30px rgba(32,33,36,.45);transform:translate(-50%,-50%) scale(.15);opacity:0}
-.intro-drone video{width:100%;height:100%;object-fit:cover}
-.intro-title{position:absolute;bottom:20%;font-size:clamp(2rem,5vw,3.6rem);opacity:0}
-.intro-line{position:absolute;bottom:14%;color:var(--gold);letter-spacing:.08em;opacity:0}
-#skip{position:absolute;right:24px;bottom:24px;background:none;border:1px solid var(--gold);color:var(--graph);padding:.6rem 1.1rem;border-radius:99px;font:500 .85rem var(--sans);cursor:pointer}
-#skip:hover{background:var(--gold);color:#fff}
+* intro */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.9rem,2.6vh,1.8rem);
+padding:2rem 1rem 5.5rem;text-align:center;overflow:auto;color:var(--ivory);
+background:radial-gradient(ellipse at 50% 45%,#34312b 0%,#1b1b1d 48%,#101012 100%);transition:opacity .8s,visibility .8s}
+#intro.out{opacity:0;visibility:hidden}
+.i-logo{flex:none;height:clamp(44px,9vh,76px);width:auto;background:#fff;border-radius:14px;padding:8px 16px}
+.i-frame{flex:none;position:relative;width:min(92vw,1100px,calc((100vh - 340px)*16/9));min-width:min(92vw,300px);aspect-ratio:16/9;
+background:#000;border:1px solid rgba(182,154,104,.7);border-radius:18px;padding:6px;box-shadow:0 40px 90px -30px #000,0 0 80px -30px rgba(182,154,104,.45)}
+.i-frame video{width:100%;height:100%;object-fit:contain;border-radius:12px}
+#intro h1{font-size:clamp(2.1rem,4.6vw,4rem);font-weight:600;letter-spacing:.01em;color:#fff}
+.i-tag{margin-top:.4rem;font:italic 500 clamp(1.2rem,2.2vw,1.7rem) var(--serif);color:var(--champ)}
+.i-btn{position:absolute;bottom:1.8rem;background:transparent;border:1px solid var(--gold);color:var(--champ);padding:.65rem 1.3rem;border-radius:99px;font:500 .9rem var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.i-btn:hover{background:var(--gold);color:var(--graph)}
+#skip{right:1.5rem}
+#sound{left:1.5rem}
+.i-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(232,221,201,.15)}
+.i-bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+#intro .i-bar i{animation:ibar 20s linear forwards!important}
+@keyframes ibar{to{transform:scaleX(1)}}
 
 /* nav: floating glass pill */
 #nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:.9rem 3vw}
