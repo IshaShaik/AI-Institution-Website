@@ -4,6 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning | AI & Robotics Academy</title>
+<meta name="description" content="A 4-year AI and Robotics program in 4 levels and 20 modules for engineering and degree students aged 16+, at AI & Robotics Academy, Bengaluru.">
+<link rel="icon" href="images/company-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--ivory:#F7F5F0;--champ:#E8DDC9;--gold:#B69A68;--graph:#202124;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:#252525;background:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08}
+h1{font-size:clamp(2.8rem,6.4vw,5.6rem)}h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+section{scroll-margin-top:90px}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--gold);transform:scaleX(0);transform-origin:left}
+#nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:.9rem 3vw}
+.bar{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.5rem .6rem .5rem 1.1rem;border-radius:99px;background:rgba(255,255,255,.88);border:1px solid var(--champ);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:.7rem;line-height:1.15}.brand img{height:38px}
+.brand small{display:block;color:var(--gold);letter-spacing:.2em;font-size:.68rem}
+#menu{display:flex;align-items:center;font-size:.92rem}
+#menu a{padding:.55rem 1rem;border-radius:99px;transition:.3s}
+#menu a:hover,#menu a[aria-current]{background:var(--champ)}
+#menu .contact-btn{background:var(--graph);color:#fff}
+#burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.hero{position:relative;overflow:hidden;padding:9rem 4vw 3rem;text-align:center;background:linear-gradient(#fff,var(--ivory))}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(canvas){position:relative}
+.grad{display:block;background:linear-gradient(100deg,var(--graph) 25%,var(--gold) 45%,#e8d3a3 52%,var(--gold) 60%,var(--graph) 80%);background-size:260%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.lead{max-width:42rem;margin:1.2rem auto 1.8rem;color:#555}
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.9rem 1.8rem;border-radius:99px;border:1px solid var(--gold);transition:.3s;font-weight:500}
+.btn.solid{background:var(--graph);color:#fff;border-color:var(--graph)}.btn.gold{background:var(--gold);color:#fff}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--gold)}
+.stairs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:end;max-width:1150px;margin:4rem auto 0;text-align:left}
+.step{position:relative;height:calc(190px + var(--i)*48px);padding:1.3rem;border-radius:22px 22px 8px 8px;background:rgba(255,255,255,.82);border:1px solid var(--champ);border-top:4px solid var(--gold);box-shadow:0 30px 45px -32px #202124;animation:rise 1s calc(var(--i)*.2s) backwards;transition:.35s}
+.step:nth-child(4){background:var(--graph);color:#fff}
+.step:hover{translate:0 -10px;box-shadow:0 30px 45px -22px var(--gold)}
+svg{width:46px;height:46px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step svg{animation:float 3.5s calc(var(--i)*-.8s) ease-in-out infinite}
+.step small,.step span{display:block;font-size:.8rem;color:var(--gold)}.step b{display:block;font:600 1.8rem var(--serif)}
+.walker{position:absolute;width:40px;height:52px;left:8%;bottom:238px;animation:climb 9s ease-in-out infinite;z-index:2}
+.walker svg{width:100%;height:100%;stroke:var(--graph);stroke-width:3}
+.built{background:var(--graph);color:#fff;text-align:center;padding:4.5rem 6vw}
+.built p{max-width:42rem;margin:1rem auto 1.6rem;color:#ccc}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.chips span{border:1px solid var(--gold);border-radius:99px;padding:.4rem 1.1rem;font-size:.85rem;animation:float 4s ease-in-out infinite}
+.chips span:nth-child(even){animation-delay:-2s}
+.ticker{overflow:hidden;background:var(--gold);color:#fff;padding:.8rem 0;white-space:nowrap}
+.ticker div{display:inline-flex;gap:3rem;animation:slide 40s linear infinite;font:600 1.3rem var(--serif)}
+.pad{padding:6rem 4vw}.wrap{max-width:1150px;margin:auto}
+.head{text-align:center;margin-bottom:3rem}.head p{color:#666;margin-top:.7rem}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.box{perspective:900px}
+.in{position:relative;height:100%;background:#fff;border-radius:26px;padding:10px;overflow:hidden;box-shadow:0 30px 50px -35px #202124;transition:transform .25s}
+.in::before{content:"";position:absolute;inset:-50%;background:conic-gradient(transparent 70%,var(--gold),transparent);animation:rot 6s linear infinite}
+.in::after{content:"";position:absolute;inset:2px;background:#fff;border-radius:24px}
+.pic,.txt{position:relative;z-index:1}
+.pic{aspect-ratio:4/5;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle,var(--champ),var(--ivory))}
+.pic svg{width:90px;height:90px;animation:float 4s ease-in-out infinite}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.box:hover img{transform:scale(1.08)}
+.txt{padding:1.2rem .7rem .8rem}.txt small{color:var(--gold)}.txt h3{font-size:2rem}.txt h4{font-size:.9rem;margin-bottom:.5rem}.txt p{font-size:.9rem;color:#666}
+.journey{background:var(--ivory)}
+.frame{border:1px solid var(--gold);border-radius:28px;padding:10px;background:#fff;box-shadow:0 40px 70px -40px #202124}
+.frame img{display:block;width:100%;border-radius:20px}
+.path{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;text-align:center;position:relative}
+.path::before{content:"";position:absolute;top:22px;left:12.5%;right:12.5%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 2.4s}
+.path.in::before{transform:scaleX(1)}
+.path i{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 auto .6rem;border-radius:50%;background:var(--graph);color:#fff;font-style:normal;animation:ping 2.4s calc(var(--i)*.5s) infinite}
+.path b,.path span{display:block}.path span{font-size:.8rem;color:#777}
+.dark{background:var(--graph);color:#fff;text-align:center;border:1px solid var(--gold);border-radius:30px;padding:3.5rem 1.5rem;max-width:1150px;margin:auto}
+.dark p{margin:.8rem auto 1.8rem;max-width:36rem;color:#ccc}
+.lock{width:52px;height:52px;animation:float 3s ease-in-out infinite}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.how article{background:var(--ivory);border:1px solid var(--champ);border-radius:24px;padding:2rem;transition:.35s}
+.how article:hover{border-color:var(--gold);translate:0 -8px}.how h3{font-size:2rem}
+footer{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;padding:2.5rem 4vw;background:var(--graph);color:#d8d6d0;font-size:.9rem}
+footer img{height:40px;background:#fff;border-radius:10px;padding:4px 8px;vertical-align:middle;margin-right:.7rem}
+footer nav{display:flex;flex-wrap:wrap;gap:1.4rem}footer a:hover{color:var(--gold)}footer small{width:100%;opacity:.6}
+.js .rv{opacity:0;translate:0 50px;transition:opacity .9s calc(var(--i,0)*.12s),translate .9s calc(var(--i,0)*.12s)}
+.js .rv.in{opacity:1;translate:0}
+@keyframes shine{to{background-position:-260%}}
+@keyframes float{50%{translate:0 -9px}}
+@keyframes rise{from{opacity:0;translate:0 80px}}
+@keyframes rot{to{rotate:360deg}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--gold)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes climb{0%,12%{left:8%;bottom:238px}25%,37%{left:33%;bottom:286px}50%,62%{left:58%;bottom:334px}75%,95%{left:83%;bottom:382px}100%{left:83%;bottom:382px;opacity:0}}
+@media(max-width:1000px){.boxes{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+@media(max-width:760px){#burger{display:block}#menu{display:none;position:absolute;top:100%;left:3vw;right:3vw;flex-direction:column;background:#fff;padding:1rem;border-radius:20px;box-shadow:0 20px 40px -20px #202124}#menu.open{display:flex}.stairs{grid-template-columns:1fr}.step{height:auto}.walker{display:none}.boxes{grid-template-columns:1fr}.path b{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header id="nav"><div class="bar">
+<a href="index.html" class="brand" aria-label="AI & Robotics Academy home"><img src="images/company-logo.png" alt="" onerror="this.remove()"><span><b>AI &amp; Robotics</b><small>ACADEMY</small></span></a>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="menu"><a href="index.html">Home</a><a href="company.html">About</a><a href="syllabus.html" aria-current="page">Learning</a><a href="index.html#robotics">Robotics</a><!-- <a href="projects.html">Projects</a> --><a href="index.html#demo">Demo</a><a href="contact.html" class="contact-btn">Contact</a><a href="loginbackend.html">Login</a></nav>
+</div></header>
+<main>
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas>
+<h1>Learn. Build. Innovate.<span class="grad">Your 4-year journey in AI.</span></h1>
+<p class="lead">From AI Fundamentals to Autonomous Intelligence. A 4-Year AI &amp; Robotics Learning Program for students aged 16+.</p>
+<div class="cta"><a class="btn solid" href="#modules">Explore the 4 levels</a><a class="btn" href="contact.html">Enroll</a></div>
+<div class="stairs"><a class="step" href="#l1" style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 38h40M20 16l-5 4 5 4M28 16l5 4-5 4"/></svg><small>Level 01 · 1st Year</small><b>RoboStart</b><span>Foundations</span></a><a class="step" href="#l2" style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="14" r="4"/><circle cx="9" cy="34" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="39" cy="14" r="4"/><circle cx="39" cy="34" r="4"/><path d="M13 16l7 6M13 32l7-6M28 22l7-6M28 26l7 6"/></svg><small>Level 02 · 2nd Year</small><b>RoboCore</b><span>Core Intelligence</span></a><a class="step" href="#l3" style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42h18M17 42V28l12-14 8 6M37 20l5 8-6 3"/><circle cx="17" cy="28" r="3"/><circle cx="29" cy="14" r="3"/></svg><small>Level 03 · 3rd Year</small><b>RoboFusion</b><span>Intelligent Systems</span></a><a class="step" href="#l4" style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="20" rx="9"/><path d="M24 12V5M14 42c2-9 18-9 20 0"/><circle cx="19" cy="22" r="2"/><circle cx="29" cy="22" r="2"/></svg><small>Level 04 · 4th Year</small><b>RoboNexus</b><span>Advanced Innovation</span></a><div class="walker" aria-hidden="true"><svg viewBox="0 0 40 52"><circle cx="21" cy="9" r="6"/><path d="M21 17l-3 17-9 14M18 34l11 6 2 10M20 22l12 7M12 19v12"/></svg></div></div>
+</section>
+<section class="built"><h2 class="rv">Built for the Next Generation of AI Engineers</h2>
+<p>Designed for Engineering and Degree Students who want to go beyond theoretical learning and build real-world AI, Machine Learning and Robotics projects.</p>
+<div class="chips"><span>Engineering</span><span>CSE</span><span>AI &amp; ML</span><span>EC / ECE</span><span>BSc and other degrees</span></div></section>
+<div class="ticker" aria-hidden="true"><div><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span><span>Learn</span><span>Build</span><span>Innovate</span><span>From AI Fundamentals to Autonomous Intelligence</span></div></div>
+<section class="pad" id="modules"><div class="wrap">
+<div class="head rv"><h2>Four years, four levels</h2><p>4 Years · 4 Levels · 20 Modules</p></div>
+<div class="boxes"><article class="box rv" id="l1" style="--i:1"><div class="in"><div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 38h40M20 16l-5 4 5 4M28 16l5 4-5 4"/></svg><img src="images/level1.png" alt="RoboStart: Foundations" onerror="this.remove()"></div><div class="txt"><small>Level 01 · 1st Year</small><h3>RoboStart</h3><h4>Foundations</h4><p>Write your first programs and build the maths, data and AI basics every engineer needs.</p></div></div></article><article class="box rv" id="l2" style="--i:2"><div class="in"><div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="14" r="4"/><circle cx="9" cy="34" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="39" cy="14" r="4"/><circle cx="39" cy="34" r="4"/><path d="M13 16l7 6M13 32l7-6M28 22l7-6M28 26l7 6"/></svg><img src="images/level2.png" alt="RoboCore: Core Intelligence" onerror="this.remove()"></div><div class="txt"><small>Level 02 · 2nd Year</small><h3>RoboCore</h3><h4>Core Intelligence</h4><p>Train models that learn from data, recognise patterns and understand human language.</p></div></div></article><article class="box rv" id="l3" style="--i:3"><div class="in"><div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42h18M17 42V28l12-14 8 6M37 20l5 8-6 3"/><circle cx="17" cy="28" r="3"/><circle cx="29" cy="14" r="3"/></svg><img src="images/level3.png" alt="RoboFusion: Intelligent Systems" onerror="this.remove()"></div><div class="txt"><small>Level 03 · 3rd Year</small><h3>RoboFusion</h3><h4>Intelligent Systems</h4><p>Bring AI into hardware with machines that see, sense, connect and move.</p></div></div></article><article class="box rv" id="l4" style="--i:4"><div class="in"><div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="20" rx="9"/><path d="M24 12V5M14 42c2-9 18-9 20 0"/><circle cx="19" cy="22" r="2"/><circle cx="29" cy="22" r="2"/></svg><img src="images/level4.png" alt="RoboNexus: Advanced Innovation" onerror="this.remove()"></div><div class="txt"><small>Level 04 · 4th Year</small><h3>RoboNexus</h3><h4>Advanced Innovation</h4><p>Create generative AI, agents and autonomous systems that solve real problems.</p></div></div></article></div></div></section>
+<section class="pad journey" id="path"><div class="wrap">
+<div class="head rv"><h2>Your 4-year learning journey</h2></div>
+<div class="frame rv"><img src="images/journey.png" alt="4-Year Learning Journey: RoboStart, RoboCore, RoboFusion, RoboNexus"></div>
+<ol class="path rv"><li style="--i:1"><i>1</i><b>RoboStart</b><span>1st Year</span></li><li style="--i:2"><i>2</i><b>RoboCore</b><span>2nd Year</span></li><li style="--i:3"><i>3</i><b>RoboFusion</b><span>3rd Year</span></li><li style="--i:4"><i>4</i><b>RoboNexus</b><span>4th Year</span></li></ol></div></section>
+<section class="pad"><div class="dark rv"><svg class="lock" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-5a8 8 0 0116 0v5"/></svg>
+<h2>Full curriculum is exclusive</h2><p>Detailed topic breakdowns and project guides are shared with enrolled students only.</p><a class="btn gold" href="contact.html">Contact to enroll</a></div></section>
+<section class="pad" id="how"><div class="head rv"><h2>How every module works</h2></div>
+<div class="wrap how"><article class="rv" style="--i:0"><h3>Understand</h3><p>Each module starts with the core idea, explained simply.</p></article><article class="rv" style="--i:1"><h3>Build</h3><p>Hands-on projects turn the idea into something that works.</p></article><article class="rv" style="--i:2"><h3>Demonstrate</h3><p>Show real-time results and explain how you made them.</p></article></div></section>
+<section class="pad" id="enroll"><div class="dark rv"><h2>Ready to start building with AI?</h2><p>Talk to us about batch timings, workshops and enrollment.</p>
+<div class="cta"><a class="btn gold" href="contact.html">Enroll Now</a><a class="btn" href="tel:+917483166158">Call +91 7483166158</a></div></div></section>
+</main>
+<footer><div><img src="images/logo.png" alt="" onerror="this.remove()"><strong>AI &amp; Robotics Academy</strong></div>
+<nav><a href="company.html">About</a><a href="syllabus.html">Learning</a><a href="loginbackend.html">Projects</a><a href="contact.html">Contact</a><a href="loginbackend.html">Login</a></nav>
+<a href="mailto:ishashaik1509@gmail.com">ishashaik1509@gmail.com</a>
+<small>&copy; <span id="yr">2026</span> AI &amp; Robotics Academy, Bengaluru. All rights reserved.</small></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+$('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#menu').classList.toggle('open'));
+all('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+addEventListener('scroll',()=>$('#prog').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.12});all('.rv').forEach(e=>o.observe(e))}else all('.rv').forEach(e=>e.classList.add('in'));
+if(!still){
+all('.in:not(.rv)').forEach(c=>{if(!c.parentElement.classList.contains('box'))return;
+c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};c.onpointerleave=()=>c.style.transform=''});
+const cv=$('#net'),x=cv.getContext('2d');let p=[];
+const size=()=>{cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;p=Array.from({length:Math.min(70,cv.width/18)},()=>[Math.random()*cv.width,Math.random()*cv.height,Math.random()-.5,Math.random()-.5])};
+addEventListener('resize',size);size();
+(function draw(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#B69A68';
+p.forEach((a,i)=>{a[0]+=a[2]*.6;a[1]+=a[3]*.6;if(a[0]<0||a[0]>cv.width)a[2]*=-1;if(a[1]<0||a[1]>cv.height)a[3]*=-1;x.fillRect(a[0],a[1],3,3);
+p.slice(i+1).forEach(b=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<120){x.strokeStyle=`rgba(182,154,104,${.35*(1-d/120)})`;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}})});
+requestAnimationFrame(draw)})();
+}
+</script>
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning | AI & Robotics Academy</title>
 <meta name="description" content="Two levels, ten modules: learn AI, Python, machine learning, computer vision, IoT, robotics and generative AI by building real projects at AI & Robotics Academy, Bengaluru.">
 <link rel="icon" href="images/company-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,7 +408,7 @@ footer small{grid-column:1/-1;opacity:.6}
       <a href="company.html">About</a>
       <a href="syllabus.html" aria-current="page">Learning</a>
       <a href="index.html#robotics">Robotics</a>
-      <!-- <a href="projects.html">Projects</a> -->
+      
       <a href="index.html#demo">Demo</a>
       <a href="contact.html" class="btn-contact">Contact</a>
        <a href="loginbackend.html">Login</a> 
@@ -259,7 +417,7 @@ footer small{grid-column:1/-1;opacity:.6}
 </header>
 
 <main>
-<!-- HERO -->
+
 <section class="hero">
   <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
   <div class="hero-copy">
@@ -288,7 +446,6 @@ footer small{grid-column:1/-1;opacity:.6}
   <a class="cue" href="#path" aria-label="Scroll down"><i></i>Scroll</a>
 </section>
 
-<!-- JOURNEY -->
 <section class="pad" id="path">
   <div class="head rv"><h2>Your path, module by module</h2><p>Ten modules in two levels. Each one ends with hands-on projects.</p></div>
   <div class="jwrap rv">
@@ -308,7 +465,7 @@ footer small{grid-column:1/-1;opacity:.6}
   </div>
 </section>
 
-<!-- MODULES -->
+
 <section class="pad syl" id="modules" data-l="1">
   <div class="wrap">
     <div class="tabs-wrap">
@@ -354,7 +511,7 @@ footer small{grid-column:1/-1;opacity:.6}
   </div>
 </section>
 
-<!-- HOW -->
+
 <section class="pad" id="how">
   <div class="head rv"><h2>How every module works</h2><p>The same simple rhythm, from the first class to the last.</p></div>
   <div class="wrap how-grid">
@@ -364,7 +521,7 @@ footer small{grid-column:1/-1;opacity:.6}
   </div>
 </section>
 
-<!-- CTA -->
+
 <section class="contact" id="enroll">
   <div class="panel rv">
     <h2>Ready to start building with AI?</h2>
@@ -487,4 +644,4 @@ nodes.forEach((n,i)=>{
 })();
 </script>
 </body>
-</html>
+</html> -->
